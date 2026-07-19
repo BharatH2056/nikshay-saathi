@@ -91,29 +91,6 @@ Environment variables required (see `.env.example`):
 - `GROK_API_KEY` (or `OPENAI_API_KEY` if using an OpenAI-compatible provider)
 - Database connection string
 
-## Future Roadmap
-
-This capstone implements the core adherence and automation loop. Planned enhancements beyond the current scope:
-
-**Technical Hardening**
-- Move from Twilio's WhatsApp Sandbox to a verified WhatsApp Business API number, removing the current opt-in join-code requirement so any enrolled patient can receive messages directly.
-- Add SMS fallback retry logic for failed WhatsApp deliveries (e.g. no signal, phone off).
-- Full role-based access control separating Field Health Worker and District TB Officer views.
-
-**Product Depth**
-- Expand beyond TB to support other chronic condition adherence programs (diabetes, hypertension), using the existing `condition` and `treatment_duration_days` fields already built into the schema.
-- Voice-note support for low-literacy patients to reply without typing.
-- Optional caregiver/family notifications when a patient's risk status turns Red.
-- Direct API integration with India's national Ni-kshay TB portal, replacing manual CSV export.
-
-**AI & Automation**
-- Predictive risk modeling — flag patients likely to disengage *before* they miss a dose, using historical adherence patterns rather than reacting after the fact.
-- Smarter escalation routing based on health worker caseload and location, instead of a flat alert queue.
-- Sentiment-aware Q&A that can detect signs of distress or disengagement in patient messages and proactively escalate.
-
-**Scale**
-- Additional regional language support beyond English and Kannada.
-- Aggregate, anonymized analytics dashboard for district/state-level policymakers to inform resource allocation.
 
 ## Disclaimer
 
