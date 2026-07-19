@@ -1,0 +1,697 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   NIKSHAY SAATHI — CLINICAL DARK DESIGN SYSTEM v2
+   Palette: Obsidian · Coral · Semantic Risk Colors
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Core Surfaces ── */
+  --dark:      #0B0D10;
+  --charcoal:  #151821;
+  --mid:       #1C2030;
+  --surface:   #1F2436;
+
+  /* ── Borders ── */
+  --border:    #242833;
+  --border-bright: rgba(255,255,255,0.12);
+
+  /* ── Text ── */
+  --white:     #F2F0EB;
+  --pale:      #D0CECC;
+  --muted:     #8B8F99;
+
+  /* ── Branding / CTA — Coral ── */
+  --coral:     #FF6B4A;
+  --coral-dim: rgba(255,107,74,0.12);
+  --coral-glow: rgba(255,107,74,0.25);
+
+  /* ── Semantic Risk Colors ── */
+  --risk-red:     #EF4444;
+  --risk-red-dim: rgba(239,68,68,0.10);
+  --risk-red-glow: rgba(239,68,68,0.25);
+
+  --risk-yellow:     #F5A623;
+  --risk-yellow-dim: rgba(245,166,35,0.10);
+  --risk-yellow-glow: rgba(245,166,35,0.25);
+
+  --risk-green:     #34D399;
+  --risk-green-dim: rgba(52,211,153,0.10);
+  --risk-green-glow: rgba(52,211,153,0.25);
+
+  /* ── Legacy aliases (keep so old refs compile) ── */
+  --accent:    var(--coral);
+  --accent-glow: var(--coral-glow);
+  --blood:     var(--risk-red);
+  --warn:      var(--risk-yellow);
+  --teal:      var(--risk-green);
+  --teal-glow: var(--risk-green-glow);
+  --rust:      #E85A36;
+
+  /* ── Layout ── */
+  --sidebar-width: 256px;
+  --radius: 0px;          /* SHARP CORNERS EVERYWHERE */
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BASE RESET & TYPOGRAPHY
+   ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--dark);
+    color: var(--pale);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ── Page Titles (DASHBOARD, PATIENT ROSTER) ── */
+  h1 {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+    white-space: nowrap;
+  }
+
+  /* ── Section Headings ── */
+  h2 {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  h3 {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    color: var(--white);
+  }
+
+  h4 {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 500;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  p {
+    line-height: 1.6;
+    font-size: 0.875rem;
+  }
+
+  /* ── Form Elements ── */
+  input, select, textarea {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.9375rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--coral);
+    outline: none;
+    box-shadow: 0 0 0 2px var(--coral-dim);
+  }
+
+  input::placeholder {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.4);
+    cursor: pointer;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B8F99' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s ease;
+  }
+
+  a {
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   COMPONENT SYSTEM
+   ═══════════════════════════════════════════════════════════ */
+
+@layer components {
+
+  /* ── Page Entry Animation ── */
+  .page-enter {
+    animation: pageEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes pageEnter {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Glass Panel ── */
+  .glass-panel {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* ── Premium Panel ── */
+  .premium-panel {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .premium-panel:hover {
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  /* ── Card hover lift ── */
+  .card {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  /* ── Stat Cards ── */
+  .stat-card {
+    position: relative;
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .stat-card:hover { transform: translateY(-2px); }
+
+  /* Risk-colored stat card variants */
+  .stat-card-red   { border-left: 3px solid var(--risk-red); }
+  .stat-card-warn  { border-left: 3px solid var(--risk-yellow); }
+  .stat-card-teal  { border-left: 3px solid var(--risk-green); }
+  .stat-card-accent { border-left: 3px solid var(--coral); }
+
+  .stat-card-red::before   { background: radial-gradient(ellipse at top left, var(--risk-red-dim) 0%, transparent 70%); }
+  .stat-card-warn::before  { background: radial-gradient(ellipse at top left, var(--risk-yellow-dim) 0%, transparent 70%); }
+  .stat-card-teal::before  { background: radial-gradient(ellipse at top left, var(--risk-green-dim) 0%, transparent 70%); }
+  .stat-card-accent::before { background: radial-gradient(ellipse at top left, var(--coral-dim) 0%, transparent 70%); }
+
+  .stat-card-red:hover   { border-left-color: var(--risk-red); border-top-color: rgba(239,68,68,0.25); }
+  .stat-card-warn:hover  { border-left-color: var(--risk-yellow); border-top-color: rgba(245,166,35,0.25); }
+  .stat-card-teal:hover  { border-left-color: var(--risk-green); border-top-color: rgba(52,211,153,0.25); }
+  .stat-card-accent:hover { border-left-color: var(--coral); border-top-color: var(--coral-dim); }
+
+  .stat-card-red:hover::before,
+  .stat-card-warn:hover::before,
+  .stat-card-teal:hover::before,
+  .stat-card-accent:hover::before { opacity: 1; }
+
+  /* ── PRIMARY BUTTON — Coral ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--coral);
+    color: #fff;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--coral);
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--rust);
+    border-color: var(--rust);
+    box-shadow: 0 4px 20px var(--coral-glow);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* ── GHOST BUTTON ── */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--pale);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    color: var(--white);
+    border-color: rgba(255,255,255,0.2);
+    background: var(--mid);
+  }
+
+  .btn-ghost:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* ── ACCENT BUTTON — Coral outline ── */
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--coral-dim);
+    color: var(--coral);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid rgba(255,107,74,0.35);
+    border-radius: 0;
+    transition: all 0.2s ease;
+  }
+
+  .btn-accent:hover {
+    background: rgba(255,107,74,0.2);
+    border-color: var(--coral);
+    box-shadow: 0 2px 16px var(--coral-glow);
+  }
+
+  .btn-accent:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* ── TEAL BUTTON — success/stable ── */
+  .btn-teal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--risk-green-dim);
+    color: var(--risk-green);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.625rem 1rem;
+    border: 1px solid rgba(52,211,153,0.3);
+    border-radius: 0;
+    transition: all 0.2s ease;
+  }
+
+  .btn-teal:hover {
+    background: rgba(52,211,153,0.18);
+    border-color: var(--risk-green);
+  }
+
+  .btn-teal:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── WARN BUTTON ── */
+  .btn-warn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--risk-yellow-dim);
+    color: var(--risk-yellow);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.625rem 1rem;
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 0;
+    transition: all 0.2s ease;
+  }
+
+  .btn-warn:hover {
+    background: rgba(245,166,35,0.18);
+    border-color: var(--risk-yellow);
+  }
+
+  .btn-warn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── Mono Label ── */
+  .mono-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── Section Panel ── */
+  .panel {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  /* ── Table Row ── */
+  .table-row {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s ease;
+  }
+
+  .table-row:hover {
+    background: rgba(255,255,255,0.025);
+  }
+
+  .table-row:last-child {
+    border-bottom: none;
+  }
+
+  /* ── Input Group ── */
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  /* ── Tab Button ── */
+  .tab-btn {
+    padding: 0.625rem 1.25rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tab-btn:hover { color: var(--pale); }
+
+  .tab-btn.active {
+    color: var(--coral);
+    border-bottom-color: var(--coral);
+  }
+
+  /* ── Risk Pills ── */
+  .risk-pill-red {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.625rem;
+    background: var(--risk-red-dim);
+    color: var(--risk-red);
+    border: 1px solid rgba(239,68,68,0.35);
+    border-radius: 0;
+    animation: pulse-red 2.5s ease-in-out infinite;
+  }
+
+  .risk-pill-yellow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.625rem;
+    background: var(--risk-yellow-dim);
+    color: var(--risk-yellow);
+    border: 1px solid rgba(245,166,35,0.35);
+    border-radius: 0;
+  }
+
+  .risk-pill-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.625rem;
+    background: var(--risk-green-dim);
+    color: var(--risk-green);
+    border: 1px solid rgba(52,211,153,0.3);
+    border-radius: 0;
+  }
+
+  /* ── Live Dot ── */
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--risk-green);
+    box-shadow: 0 0 8px var(--risk-green-glow);
+    animation: livePulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  /* ── Skeleton Loader ── */
+  .skeleton {
+    background: linear-gradient(90deg, var(--charcoal) 25%, var(--mid) 50%, var(--charcoal) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+  60%       { box-shadow: 0 0 0 6px rgba(239,68,68,0); }
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(0.8); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.num-reveal  { animation: countUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pulse-red-ring { animation: pulse-red 2.5s ease-in-out infinite; }
+.slide-in    { animation: slideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-up     { animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.delay-50  { animation-delay: 50ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+
+/* ─── Gradient text utility ─── */
+.text-gradient-coral {
+  background: linear-gradient(120deg, #FF6B4A 0%, #FF9B6B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* kept for legacy references in TSX files */
+.text-gradient-gold   { color: var(--coral); }
+.text-gradient-blood  { color: var(--risk-red); }
+
+/* ─── Sidebar active glow ─── */
+.sidebar-glow {
+  position: relative;
+}
+.sidebar-glow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 75%;
+  background: var(--coral);
+  box-shadow: 0 0 10px var(--coral-glow);
+}
+
+/* ─── Corner accent decoration ─── */
+.corner-accent { position: relative; }
+.corner-accent::before, .corner-accent::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--coral);
+  border-style: solid;
+  opacity: 0.4;
+}
+.corner-accent::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.corner-accent::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* ─── Field label ─── */
+.field-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.375rem;
+}
+
+/* ─── Adherence bar ─── */
+.adherence-bar {
+  position: relative;
+  height: 5px;
+  background: var(--border);
+  border-radius: 0;
+  overflow: hidden;
+}
+.adherence-bar-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  border-radius: 0;
+  transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.adherence-bar-fill.good    { background: var(--risk-green); box-shadow: 0 0 8px var(--risk-green-glow); }
+.adherence-bar-fill.warning { background: var(--risk-yellow); }
+.adherence-bar-fill.danger  { background: var(--risk-red); }
+
+/* ─── Recharts tooltip ─── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  border-radius: 0 !important;
+  background: var(--charcoal) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* ─── Focus visible ─── */
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 768px) {
+  h1 { font-size: 1.625rem; }
+  .panel { border-radius: 0; }
+}
+
+/* ─── Legacy class passthroughs ─── */
+.tilt-card  { }
+.scanline-effect { }
+.scanline-overlay::after { display: none; }
+.neon-glow-purple { }
+.floating { }
+.app-viewport { }

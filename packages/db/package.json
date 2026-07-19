@@ -1,0 +1,23 @@
+{
+  "name": "@nikshay/db",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/migrate.ts",
+    "db:seed": "tsx src/seed.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.2",
+    "pg": "8.11.3"
+  },
+  "devDependencies": {
+    "@types/pg": "8.11.2",
+    "drizzle-kit": "0.31.10",
+    "ts-node": "10.9.2",
+    "tsx": "^4.23.1",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "5",
+  "dialect": "pg",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1784394080805,
+      "tag": "0000_lonely_ozymandias",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1784449976299,
+      "tag": "0001_conscious_darkhawk",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1784455577820,
+      "tag": "0002_uneven_invaders",
+      "breakpoints": true
+    }
+  ]
+}
